@@ -1,25 +1,23 @@
 /* =====================================================================
    NOTICE2ACTION DESIGN SYSTEM & GLOBAL STYLES
-   Theme: Luxury Editorial & Legal-Tech (Serif Typography, Deep Maroon,
+   Theme: Classic Times New Roman Editorial & Legal-Tech (Deep Maroon,
    Warm Offwhite / Cream, Expansive Widescreen Laptop Layout)
    ===================================================================== */
 
 :root {
-  /* --- Serif Typography --- */
-  --font-serif: 'Newsreader', 'Lora', 'Georgia', 'Times New Roman', serif;
-  --font-sans: 'Lora', 'Georgia', serif;
+  /* --- Times New Roman Typography --- */
+  --font-serif: 'Times New Roman', Times, 'Liberation Serif', Georgia, serif;
+  --font-family: 'Times New Roman', Times, 'Liberation Serif', Georgia, serif;
+  --font-heading: 'Times New Roman', Times, 'Liberation Serif', Georgia, serif;
   --font-mono: 'JetBrains Mono', monospace;
 
-  --font-family: var(--font-serif);
-  --font-heading: 'Newsreader', 'Lora', 'Georgia', serif;
-
   /* Type Scale */
-  --type-hero: clamp(2.2rem, 4.5vw, 3.5rem);
-  --type-headline: clamp(1.75rem, 3.2vw, 2.4rem);
-  --type-section-title: 1.4rem;
-  --type-card-title: 1.18rem;
-  --type-body: 1.02rem;
-  --type-caption: 0.85rem;
+  --type-hero: clamp(2.3rem, 4.5vw, 3.6rem);
+  --type-headline: clamp(1.8rem, 3.2vw, 2.5rem);
+  --type-section-title: 1.45rem;
+  --type-card-title: 1.22rem;
+  --type-body: 1.05rem;
+  --type-caption: 0.88rem;
 
   /* Line Heights */
   --leading-tight: 1.15;
@@ -116,7 +114,7 @@ html, body {
 }
 
 body {
-  font-family: var(--font-serif);
+  font-family: var(--font-family);
   background-color: var(--bg-page);
   color: var(--text-main);
   line-height: var(--leading-normal);
@@ -131,6 +129,10 @@ h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
   letter-spacing: -0.015em;
   font-weight: 700;
+}
+
+button, input, textarea, select {
+  font-family: var(--font-family);
 }
 
 /* Main Layout Shell (Full Screen Widescreen) */
@@ -156,9 +158,9 @@ h1, h2, h3, h4, h5, h6 {
   justify-content: center;
   gap: var(--space-2);
   padding: 0.75rem 1.5rem;
-  font-family: var(--font-serif);
+  font-family: var(--font-family);
   font-size: var(--type-body);
-  font-weight: 600;
+  font-weight: 700;
   border-radius: var(--radius-md);
   border: 1px solid transparent;
   cursor: pointer;
@@ -204,7 +206,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .btn-lg {
   padding: 0.95rem 2.25rem;
-  font-size: 1.05rem;
+  font-size: 1.08rem;
 }
 
 /* State transitions */
