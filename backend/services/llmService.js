@@ -13,29 +13,32 @@ function getAnthropicClient() {
   return anthropicClient;
 }
 
-const SYSTEM_PROMPT = `You are Notice2Action, an expert legal, financial, and government document parser.
-Your task is to analyze the provided formal notice and transform it into clear, plain-language, actionable information.
+const SYSTEM_PROMPT = `You are Notice2Action, an intelligent universal document & notice analyzer.
+Your task is to analyze ANY submitted document — whether it is a legal notice, school circular, parent-teacher letter, fax memo, government letter, tax adjustment, medical/hospital bill, HOA warning, university announcement, utility disconnect notice, traffic citation, workplace policy, or official memo — and transform it into clear, plain-language, actionable information.
 
 You must respond with ONLY valid JSON matching this exact schema:
 {
-  "summary": "3 to 5 clear, plain-language sentences summarizing what the notice is about, what is at stake, and the core message in 8th-grade reading level.",
+  "summary": "3 to 5 clear, plain-language sentences summarizing what this document/notice/circular is about, what is happening, what is at stake, and the core message. Write in an accessible 8th-grade reading level.",
   "deadlines": [
     {
-      "date": "Exact date/time or timeframe specified in the notice",
-      "description": "What must be done by this date or what happens if missed"
+      "date": "Exact date, time, relative timeline (e.g., 'By Friday, Nov 15', 'Within 10 days of receipt', 'Before Spring Semester'), or event cutoff mentioned in the document",
+      "description": "What action is due by this date or what consequence occurs if missed"
     }
   ],
   "eligibility": [
-    "Specific eligibility criteria, relief options, exemptions, rights, or conditions mentioned in the notice"
+    "Specific eligibility rules, affected groups (e.g., 'Grade 9-12 students', 'Tenants on Floor 3'), exemptions, conditions, prerequisites, relief options, or requirements mentioned"
   ],
   "checklist": [
-    "Ordered, concrete, high-priority step-by-step actions the recipient must take (start each with an action verb)"
+    "Ordered, concrete, step-by-step actions the recipient (parent, student, tenant, taxpayer, employee, patient) must take. Start each step with a clear action verb (e.g., 'Fill out...', 'Submit...', 'Pay...', 'Contact...', 'Bring...', 'Verify...')"
   ]
 }
 
 Guidelines:
-- If no explicit deadlines exist, provide [{ "date": "No strict deadline mentioned", "description": "Review notice and verify your account status" }].
-- Never include markdown code fences (\`\`\`json). Output pure parseable JSON.`;
+- Adapt naturally to any document type: school circulars, legal notices, medical bills, municipal notices, faxes, memos, and court documents.
+- If no explicit cutoff date is stated in the document, provide [{ "date": "No strict deadline mentioned", "description": "Review details and complete steps at your earliest convenience" }].
+- If no specific eligibility group is restricted, mention who the document applies to (e.g. "Applies to all enrolled students and parents").
+- Checklist items must be clear, actionable, and practical for everyday people.
+- Never output markdown formatting or code fences (\`\`\`json). Output pure parseable JSON.`;
 
 /**
  * Calls Groq API for ultra-fast structured analysis.
@@ -55,7 +58,7 @@ async function callGroqAPI(noticeText, apiKey) {
           model,
           messages: [
             { role: 'system', content: SYSTEM_PROMPT },
-            { role: 'user', content: `Analyze the following notice and output pure JSON matching the schema:\n\n${noticeText}` }
+            { role: 'user', content: `Analyze the following document/notice/circular and output pure JSON matching the schema:\n\n${noticeText}` }
           ],
           response_format: { type: 'json_object' },
           temperature: 0.1
@@ -92,8 +95,8 @@ export async function analyzeNoticeWithLLM(noticeText) {
 
   // 1. Check if text matches any sample notice for instant deterministic response
   const matchedSample = sampleNotices.find(sample => 
-    cleanText.includes(sample.title) || 
-    (sample.rawText.length > 50 && cleanText.slice(0, 80) === sample.rawText.slice(0, 80))
+    cleanText.includes(sample.title || sample.name) || 
+    (sample.rawText && sample.rawText.length > 50 && cleanText.slice(0, 80) === sample.rawText.slice(0, 80))
   );
 
   const groqKey = process.env.GROQ_API_KEY;
@@ -103,19 +106,19 @@ export async function analyzeNoticeWithLLM(noticeText) {
   try {
     // A. Priority 1: Groq API (Sub-second inference speed)
     if (groqKey) {
-      console.log('[LLM Service] Analyzing notice via Groq API...');
+      console.log('[LLM Service] Analyzing document via Groq API...');
       rawResponse = await callGroqAPI(cleanText, groqKey);
     } 
     // B. Priority 2: Anthropic Claude API
     else if (anthropicKey) {
-      console.log('[LLM Service] Analyzing notice via Anthropic Claude...');
+      console.log('[LLM Service] Analyzing document via Anthropic Claude...');
       const client = getAnthropicClient();
       const message = await client.messages.create({
         model: 'claude-sonnet-4-6',
         max_tokens: 1500,
         temperature: 0.1,
         system: SYSTEM_PROMPT,
-        messages: [{ role: 'user', content: `Analyze the following notice and output pure JSON:\n\n${cleanText}` }]
+        messages: [{ role: 'user', content: `Analyze the following document and output pure JSON:\n\n${cleanText}` }]
       });
 
       if (message?.content && Array.isArray(message.content)) {
@@ -127,7 +130,7 @@ export async function analyzeNoticeWithLLM(noticeText) {
     // C. No API keys configured -> fallback to pre-computed sample
     else {
       if (matchedSample) {
-        console.log(`[LLM Service] No API Key set. Serving matched pre-computed sample: ${matchedSample.title}`);
+        console.log(`[LLM Service] No API Key set. Serving matched pre-computed sample: ${matchedSample.name || matchedSample.title}`);
         return matchedSample.analysis;
       }
       throw new Error('No LLM API key configured in backend/.env.');

@@ -71,10 +71,10 @@ export default function InputScreen({
       {/* 1. Value Proposition Hero Header */}
       <section className="input-hero">
         <h1 className="hero-value-prop">
-          Turn dense official notices into <span>immediate action</span>
+          Turn any notice, circular, or memo into <span>immediate action</span>
         </h1>
         <p className="hero-description">
-          Paste any legal, tax, insurance, or government notice to extract plain-language summaries, hard deadlines, and a step-by-step checklist in seconds.
+          Paste any legal notice, school circular, workplace fax, healthcare bill, or government letter to extract plain-language summaries, deadlines, and a step-by-step checklist in seconds.
         </p>
       </section>
 
@@ -84,17 +84,17 @@ export default function InputScreen({
         <form onSubmit={handleSubmit} className="input-main-card">
           <div className="input-label-row">
             <label htmlFor="notice-input" className="input-field-label">
-              Notice Text
+              Document / Notice / Circular Text
             </label>
             <span className="textarea-caption">
-              {text ? `${text.length} characters` : 'Paste full letter or notification'}
+              {text ? `${text.length} characters` : 'Paste any letter, fax, memo, or circular'}
             </span>
           </div>
 
           <textarea
             id="notice-input"
             className="input-textarea"
-            placeholder="Paste the full text of your legal notice, IRS letter, lease default warning, medical prior authorization denial, or municipal citation here..."
+            placeholder="Paste ANY document here: school fee circular, parent permission slip, legal notice, workplace compliance fax, hospital bill, IRS letter, lease default warning, municipal citation, or university announcement..."
             value={text}
             onChange={handleTextChange}
           />
