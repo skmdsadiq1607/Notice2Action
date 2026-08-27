@@ -3,6 +3,7 @@
  * Top-level application shell managing primary page navigation tabs:
  * 'analyzer' (Home Engine) | 'how-it-works' | 'notice-types' | 'about' | 'faq'
  * and the Analyzer workflow state machine: 'input' | 'loading' | 'results' | 'error'.
+ * 100% dynamic live processing with zero hardcoded result bypasses.
  */
 
 import React, { useState } from 'react';
@@ -32,11 +33,11 @@ export default function App() {
   const [noticeTitle, setNoticeTitle] = useState('');
 
   // Structured Analysis Result State matching API Contract:
-  // { summary: string, deadlines: [{date, description}], eligibility: string[], checklist: string[] }
+  // { summary: string, importantToRemember: string[], deadlines: [{date, description}], eligibility: string[], checklist: string[] }
   const [analysisResult, setAnalysisResult] = useState(null);
   const [errorText, setErrorText] = useState('');
 
-  // Primary action: user submits notice text or uploaded file
+  // Primary action: user submits document text or uploaded file for live Groq/LLM analysis
   const handleAnalyze = async ({ text, file }) => {
     setAppState('loading');
     setErrorText('');
@@ -45,28 +46,28 @@ export default function App() {
       if (file) {
         setNoticeTitle(file.name);
       } else {
-        const firstLine = text.split('\n')[0].slice(0, 45);
-        setNoticeTitle(firstLine ? `${firstLine}...` : 'Submitted Notice');
+        const firstLine = (text || '').split('\n')[0].slice(0, 45);
+        setNoticeTitle(firstLine ? `${firstLine}...` : 'Submitted Document');
       }
 
+      // Calls real live backend API with Groq inference
       const data = await analyzeNotice({ text, file });
       setAnalysisResult(data);
       setAppState('results');
     } catch (err) {
       console.error('[Notice2Action] Analysis error:', err);
-      setErrorText(err.message || 'Could not analyze this notice. Please try again or use a sample notice.');
+      setErrorText(err.message || 'Could not analyze this document. Please check your internet connection or try again.');
       setAppState('error');
     }
   };
 
-  // Instant demo handler: loads sample notice with 0ms network latency
+  // Sample selector: populates text and triggers live LLM inference
   const handleSelectSample = (sample) => {
     setNoticeTitle(sample.name || sample.title);
     setNoticeText(sample.rawText);
     setSelectedFile(null);
-    setAnalysisResult(sample.analysis);
-    setAppState('results');
     setActiveTab('analyzer');
+    handleAnalyze({ text: sample.rawText });
   };
 
   const handleResetToInput = () => {
@@ -76,6 +77,8 @@ export default function App() {
   const handleTrySampleFromError = () => {
     if (sampleNotices.length > 0) {
       handleSelectSample(sampleNotices[0]);
+    } else {
+      handleResetToInput();
     }
   };
 

@@ -1,15 +1,15 @@
 /**
- * Sample Notice Data & Pre-baked Mock Analysis Results
- * Used for zero-latency, zero-network demoing in front of judges.
- * Covers: Tax notices, Housing warnings, School circulars, and Office/Business faxes.
+ * Sample Notice Input Templates
+ * Provides raw sample text snippets for instant 1-click preview testing.
+ * All samples are analyzed dynamically in real-time by Groq LLM.
  */
 
 export const sampleNotices = [
   {
     id: "school-circular-spring",
-    name: "School Circular — High School Senior Capstone & Field Trip",
+    name: "School Circular — Senior Capstone & Field Immersion",
     tag: "School / Education",
-    subtitle: "Parental consent, mandatory medical clearance, and fee submission cutoff",
+    subtitle: "Parental consent, mandatory medical clearance, and activity fee cutoff",
     rawText: `OAKRIDGE COMPREHENSIVE HIGH SCHOOL
 Office of Academic Affairs & Student Services
 CIRCULAR NO: OHS-2024/TERM2-09
@@ -37,44 +37,7 @@ Please review the following vital deadlines and prerequisites regarding the upco
 Failure to submit forms by the cutoffs will result in forfeiture of your student's reserved placement and assignment to an alternative on-campus research paper.
 
 Sincerely,
-Dr. Eleanor Vance, Principal`,
-    analysis: {
-      summary: "Oakridge High School has issued a mandatory circular for Class of 2025 seniors regarding the Spring STEM Expedition and Capstone Project. Key requirements include paying the $165 activity fee (or filing for a fee waiver by early November), submitting doctor-signed medical forms, maintaining a 2.5 GPA with zero unexcused absences, and attending a mandatory parent orientation. Missing these deadlines will forfeit the student's trip spot and require an on-campus makeup project.",
-      deadlines: [
-        {
-          date: "November 5, 2024",
-          description: "Cutoff to submit the Activity Fee Waiver Request Form for Free/Reduced Lunch eligible students."
-        },
-        {
-          date: "November 10, 2024 at 6:30 PM",
-          description: "Mandatory Parent-Teacher Safety Orientation in the school auditorium (or online quiz by Nov 12)."
-        },
-        {
-          date: "November 15, 2024",
-          description: "Final deadline to submit the $165 activity fee payment."
-        },
-        {
-          date: "November 22, 2024 at 3:00 PM",
-          description: "Strict deadline to submit signed Emergency Medical Authorization forms."
-        },
-        {
-          date: "December 1, 2024",
-          description: "Academic eligibility GPA freeze date (minimum 2.50 cumulative GPA required)."
-        }
-      ],
-      eligibility: [
-        "Open to all Class of 2025 graduating seniors maintaining a 2.50+ cumulative GPA.",
-        "Eligible for 100% fee waiver subsidy if enrolled in the Federal Free and Reduced Lunch program.",
-        "Must have zero unexcused absences during Quarter 2 to participate."
-      ],
-      checklist: [
-        "Check your student's current GPA and attendance record to confirm trip eligibility.",
-        "Submit the Activity Fee Waiver Form before Nov 5 if eligible for assistance, or pay $165 before Nov 15.",
-        "Attend the safety briefing on Nov 10 at 6:30 PM or complete the virtual quiz before Nov 12.",
-        "Schedule an appointment to get the Emergency Medical Authorization signed by a physician.",
-        "Turn in the completed medical and consent packet to the student services office before Nov 22 at 3:00 PM."
-      ]
-    }
+Dr. Eleanor Vance, Principal`
   },
   {
     id: "tax-audit-cp2000",
@@ -112,36 +75,7 @@ IMPORTANT DEADLINES & ACTIONS REQUIRED:
 3. Right to Appeals:
    If we cannot resolve the discrepancy, you have the right to request a conference with the IRS Independent Office of Appeals within 30 days of our final determination letter.
 
-Failure to respond by October 15, 2024 will result in the issuance of a Statutory Notice of Deficiency (90-Day Letter).`,
-    analysis: {
-      summary: "The IRS found a $14,500 discrepancy between your 2023 tax return and freelance earnings reported by Apex Tech Solutions LLC. They are proposing a total additional assessment of $4,036.50, which includes back taxes, an accuracy penalty, and accrued interest. You have until October 15, 2024 to either sign and pay the amount in full or submit documentation disputing the assessment before formal deficiency proceedings begin.",
-      deadlines: [
-        {
-          date: "October 15, 2024",
-          description: "Sign and submit payment in full OR mail written dispute documentation with signed Form 5564."
-        },
-        {
-          date: "November 1, 2024",
-          description: "Deadline to establish an online monthly installment payment agreement if unable to pay immediately."
-        },
-        {
-          date: "Within 30 Days of Final Determination",
-          description: "Request an administrative conference with the IRS Independent Office of Appeals if dispute is rejected."
-        }
-      ],
-      eligibility: [
-        "Eligible for penalty abatement if you can show reasonable cause and absence of willful neglect.",
-        "Eligible for an IRS Installment Agreement (monthly payment plan) if your total balance is under $50,000.",
-        "Eligible for Tax Court review if a formal Notice of Deficiency is issued following an unresolved dispute."
-      ],
-      checklist: [
-        "Compare your 2023 tax return (Form 1040) against the 1099-NEC from Apex Tech Solutions LLC.",
-        "Gather deductible business receipts, expense logs, or corrected tax forms to reduce the proposed amount.",
-        "Complete and sign Form 5564 indicating whether you agree, partially agree, or disagree.",
-        "Mail response documentation via USPS Certified Mail with Return Receipt before October 15, 2024.",
-        "If you agree with the assessment, make payment via IRS Direct Pay or set up a payment plan online."
-      ]
-    }
+Failure to respond by October 15, 2024 will result in the issuance of a Statutory Notice of Deficiency (90-Day Letter).`
   },
   {
     id: "lease-cure-quit",
@@ -168,27 +102,7 @@ OR
 B. VACATE AND SURRENDER possession of the premises to the undersigned landlord.
 
 IF YOU FAIL TO COMPLY OR VACATE WITHIN THREE (3) DAYS (Deadline: October 4, 2024, at 5:00 PM):
-Legal proceedings for unlawful detainer (eviction) will be instituted against you in County Circuit Court.`,
-    analysis: {
-      summary: "Your landlord has issued a 3-Day legal notice citing two lease violations: maintaining an unauthorized pet without a registration deposit and $248.50 in overdue utility charges. You have until October 4, 2024 at 5:00 PM to cure both violations by registering the pet and paying the balance, or vacate the premises. Failure to act within this 3-day window will cause the landlord to initiate an eviction lawsuit in court.",
-      deadlines: [
-        {
-          date: "October 4, 2024 at 5:00 PM",
-          description: "Strict 3-day deadline to resolve both lease violations or surrender possession of the unit."
-        }
-      ],
-      eligibility: [
-        "Eligible to keep the pet on premises upon submitting an official pet application and paying the $300 deposit.",
-        "Eligible for tenant legal protection and court mediation before any formal writ of eviction can be executed."
-      ],
-      checklist: [
-        "Log into the tenant portal and pay the $248.50 past-due utility balance using certified funds or a cashier's check.",
-        "Submit the official pet registration form with the $300 deposit OR rehome the pet off the property.",
-        "Request and save written receipt confirmation from property management verifying the breaches are cured.",
-        "Send written notice to property management before October 4, 2024 at 5:00 PM confirming compliance.",
-        "Consult local legal aid or tenant advocacy groups if you dispute the violation claims."
-      ]
-    }
+Legal proceedings for unlawful detainer (eviction) will be instituted against you in County Circuit Court to recover possession of the premises, statutory damages, and attorney's fees.`
   },
   {
     id: "office-fax-memo",
@@ -212,39 +126,6 @@ In accordance with SOC2 Type II compliance standards and revised company policy 
 3. HARDSHIP & HARDWARE REQUISITION:
    Employees requiring company-subsidized security hardware may file an expedited IT Equipment Request Ticket through the helpdesk before November 10, 2024.
 
-Please sign the digital acknowledgment receipt via the employee intranet portal within 5 business days of receiving this fax transmission.`,
-    analysis: {
-      summary: "Corporate Information Security has issued a mandatory compliance notice requiring all staff to update their security credentials. Employees must register an approved hardware multi-factor key before November 18, 2024 to avoid losing system access, and run an automated device encryption scan by November 25. Employees needing company-supplied hardware must request it before November 10, and everyone must sign the digital acknowledgment within 5 days.",
-      deadlines: [
-        {
-          date: "Within 5 Business Days",
-          description: "Sign digital acknowledgment receipt on the employee intranet portal."
-        },
-        {
-          date: "November 10, 2024",
-          description: "Deadline to file an expedited IT Equipment Request Ticket for subsidized hardware."
-        },
-        {
-          date: "November 18, 2024 at 5:00 PM EST",
-          description: "Hard cutoff to register hardware security key before legacy SMS 2FA is permanently deactivated."
-        },
-        {
-          date: "November 25, 2024",
-          description: "Cutoff to run device encryption scanner; non-compliant devices will have VPN and email revoked."
-        }
-      ],
-      eligibility: [
-        "Applies to all remote, hybrid, and on-site employees accessing corporate networks.",
-        "Eligible for company-funded hardware tokens if requested through the helpdesk before November 10.",
-        "BYOD personal laptops eligible for work access only after passing the automated endpoint security scan."
-      ],
-      checklist: [
-        "Log into the employee portal and complete the digital acknowledgment signature within 5 days.",
-        "Submit an IT hardware requisition ticket before November 10 if you need a physical security key.",
-        "Enroll your approved hardware security token before November 18 at 5:00 PM EST.",
-        "Run the endpoint security compliance scanner on all laptops used for work before November 25.",
-        "Verify your VPN access and retain the scan completion certificate for your compliance file."
-      ]
-    }
+Please sign the digital acknowledgment receipt via the employee intranet portal within 5 business days of receiving this fax transmission.`
   }
 ];

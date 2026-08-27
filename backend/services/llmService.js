@@ -1,6 +1,5 @@
 import Anthropic from '@anthropic-ai/sdk';
 import { validateAnalysisResult } from '../utils/jsonSchema.js';
-import { sampleNotices } from '../data/sampleNotices.js';
 
 let anthropicClient = null;
 
@@ -86,33 +85,26 @@ async function callGroqAPI(noticeText, apiKey) {
 }
 
 /**
- * Analyses notice text using available LLM providers (Groq / Anthropic) with fallback to sample data.
+ * Analyses notice text strictly through live LLM providers (Groq / Anthropic) with zero hardcoded fallbacks.
  * 
  * @param {string} noticeText - The raw text of the notice.
  * @returns {Promise<{ summary: string, importantToRemember: Array, deadlines: Array, eligibility: Array, checklist: Array }>}
  */
 export async function analyzeNoticeWithLLM(noticeText) {
   const cleanText = (noticeText || '').trim();
-
-  // 1. Check if text matches any sample notice for instant deterministic response
-  const matchedSample = sampleNotices.find(sample => 
-    cleanText.includes(sample.title || sample.name) || 
-    (sample.rawText && sample.rawText.length > 50 && cleanText.slice(0, 80) === sample.rawText.slice(0, 80))
-  );
-
   const groqKey = process.env.GROQ_API_KEY;
   const anthropicKey = process.env.ANTHROPIC_API_KEY;
   let rawResponse = '';
 
   try {
-    // A. Priority 1: Groq API (Sub-second inference speed)
+    // 1. Priority: Groq API (High-speed live inference)
     if (groqKey) {
-      console.log('[LLM Service] Analyzing & simplifying document via Groq API...');
+      console.log('[LLM Service] Running live analysis & simplification via Groq API...');
       rawResponse = await callGroqAPI(cleanText, groqKey);
     } 
-    // B. Priority 2: Anthropic Claude API
+    // 2. Anthropic Claude API
     else if (anthropicKey) {
-      console.log('[LLM Service] Analyzing document via Anthropic Claude...');
+      console.log('[LLM Service] Running live analysis via Anthropic Claude...');
       const client = getAnthropicClient();
       const message = await client.messages.create({
         model: 'claude-sonnet-4-6',
@@ -127,14 +119,8 @@ export async function analyzeNoticeWithLLM(noticeText) {
           if (block.type === 'text') rawResponse += block.text;
         }
       }
-    } 
-    // C. No API keys configured -> fallback to pre-computed sample
-    else {
-      if (matchedSample) {
-        console.log(`[LLM Service] No API Key set. Serving matched pre-computed sample: ${matchedSample.name || matchedSample.title}`);
-        return matchedSample.analysis;
-      }
-      throw new Error('No LLM API key configured in backend/.env.');
+    } else {
+      throw new Error('No LLM API key configured in backend/.env. Please configure GROQ_API_KEY or ANTHROPIC_API_KEY.');
     }
 
     rawResponse = (rawResponse || '').trim();
@@ -150,8 +136,7 @@ export async function analyzeNoticeWithLLM(noticeText) {
 
     if (!validation.valid) {
       console.error('[LLM Service] Schema validation failed:', validation.errors);
-      if (matchedSample) return matchedSample.analysis;
-      const err = new Error('Could not analyze this notice. Please try again or use a sample notice.');
+      const err = new Error('Could not parse the analysis output from the model. Please check the document content and try again.');
       err.status = 502;
       throw err;
     }
@@ -159,14 +144,8 @@ export async function analyzeNoticeWithLLM(noticeText) {
     return validation.data;
   } catch (error) {
     console.error('[LLM Service] API Exception:', error.message || error);
-
-    if (matchedSample) {
-      console.log('[LLM Service] Falling back to matched pre-computed sample analysis.');
-      return matchedSample.analysis;
-    }
-
-    const fallbackErr = new Error('Could not analyze this notice. Please try again or use a sample notice.');
-    fallbackErr.status = 502;
+    const fallbackErr = new Error(error.message || 'Could not analyze this document. Please try again.');
+    fallbackErr.status = error.status || 502;
     throw fallbackErr;
   }
 }
