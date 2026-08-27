@@ -4,6 +4,7 @@
  * Expected shape:
  * {
  *   "summary": string (3-5 sentences, plain language),
+ *   "importantToRemember": Array<string> (critical things to remember, warnings, key takeaways),
  *   "deadlines": Array<{ "date": string, "description": string }>,
  *   "eligibility": Array<string>,
  *   "checklist": Array<string>
@@ -11,14 +12,17 @@
  */
 
 export const analysisJsonStructure = {
-  summary: "string (3-5 plain-language sentences summarizing the notice)",
+  summary: "string (3-5 plain-language sentences simplifying the document/notice)",
+  importantToRemember: [
+    "string (critical warnings, essential caveats, key takeaways, or things not to forget)"
+  ],
   deadlines: [
     {
       date: "string (e.g. 'October 15, 2024' or 'Within 30 days of receipt')",
       description: "string (what action or consequence is tied to this date)"
     }
   ],
-  eligibility: ["string (conditions, qualifications, or requirements needed)"],
+  eligibility: ["string (conditions, qualifications, affected groups, or requirements)"],
   checklist: ["string (concrete, ordered action step the recipient must take)"]
 };
 
@@ -39,49 +43,43 @@ export function validateAnalysisResult(data) {
     errors.push('Field "summary" must be a non-empty string');
   }
 
-  // 2. Validate deadlines
+  // 2. Validate importantToRemember / keyTakeaways (support both key names gracefully)
+  let importantList = [];
+  if (Array.isArray(data.importantToRemember)) {
+    importantList = data.importantToRemember;
+  } else if (Array.isArray(data.keyTakeaways)) {
+    importantList = data.keyTakeaways;
+  } else if (Array.isArray(data.importantThingsToRemember)) {
+    importantList = data.importantThingsToRemember;
+  }
+
+  // 3. Validate deadlines
   if (!Array.isArray(data.deadlines)) {
-    errors.push('Field "deadlines" must be an array');
-  } else {
-    for (let i = 0; i < data.deadlines.length; i++) {
-      const item = data.deadlines[i];
-      if (!item || typeof item !== 'object' || typeof item.date !== 'string' || typeof item.description !== 'string') {
-        errors.push(`Deadlines item at index ${i} must have "date" and "description" strings`);
-      }
-    }
+    data.deadlines = [];
   }
 
-  // 3. Validate eligibility
+  // 4. Validate eligibility
   if (!Array.isArray(data.eligibility)) {
-    errors.push('Field "eligibility" must be an array of strings');
-  } else {
-    for (let i = 0; i < data.eligibility.length; i++) {
-      if (typeof data.eligibility[i] !== 'string') {
-        errors.push(`Eligibility item at index ${i} must be a string`);
-      }
-    }
+    data.eligibility = [];
   }
 
-  // 4. Validate checklist
+  // 5. Validate checklist
   if (!Array.isArray(data.checklist)) {
-    errors.push('Field "checklist" must be an array of strings');
-  } else {
-    for (let i = 0; i < data.checklist.length; i++) {
-      if (typeof data.checklist[i] !== 'string') {
-        errors.push(`Checklist item at index ${i} must be a string`);
-      }
-    }
+    data.checklist = [];
   }
 
   if (errors.length > 0) {
     return { valid: false, errors };
   }
 
-  // Return clean normalized object
+  // Normalize object
   return {
     valid: true,
     data: {
       summary: data.summary.trim(),
+      importantToRemember: importantList
+        .map(item => String(item).trim())
+        .filter(Boolean),
       deadlines: data.deadlines.map(d => ({
         date: String(d.date || 'Unspecified date').trim(),
         description: String(d.description || '').trim()

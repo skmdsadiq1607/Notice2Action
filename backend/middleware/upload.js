@@ -4,26 +4,29 @@ import path from 'path';
 // Memory storage to process buffers directly in memory
 const storage = multer.memoryStorage();
 
-// File filter: accept only text (.txt) and pdf (.pdf)
-const fileFilter = (req, file, cb) => {
-  const allowedExtensions = ['.txt', '.pdf'];
-  const ext = path.extname(file.originalname).toLowerCase();
-  const allowedMimeTypes = ['text/plain', 'application/pdf'];
+// Allowed file extensions and MIME types
+const allowedExtensions = [
+  '.txt', '.pdf', '.docx', '.doc', '.rtf', '.md', '.csv',
+  '.jpg', '.jpeg', '.png', '.webp', '.bmp', '.tiff', '.heic'
+];
 
-  if (allowedExtensions.includes(ext) || allowedMimeTypes.includes(file.mimetype)) {
+const fileFilter = (req, file, cb) => {
+  const ext = path.extname(file.originalname || '').toLowerCase();
+  
+  if (allowedExtensions.includes(ext) || file.mimetype.startsWith('image/') || file.mimetype === 'application/pdf' || file.mimetype.includes('word') || file.mimetype.includes('text')) {
     cb(null, true);
   } else {
-    const error = new Error('Unsupported file type. Please upload a .txt or text-based .pdf document.');
+    const error = new Error('Unsupported file format. Please upload an image (.png, .jpg, .webp), document (.docx, .pdf, .txt), or scanned notice.');
     error.status = 400;
     cb(error, false);
   }
 };
 
-// 5MB maximum file size for fast parsing
+// 15MB maximum file size for high-res photo uploads and documents
 export const upload = multer({
   storage,
   limits: {
-    fileSize: 5 * 1024 * 1024 // 5 MB
+    fileSize: 15 * 1024 * 1024 // 15 MB
   },
   fileFilter
 });

@@ -13,31 +13,32 @@ function getAnthropicClient() {
   return anthropicClient;
 }
 
-const SYSTEM_PROMPT = `You are Notice2Action, an intelligent universal document & notice analyzer.
-Your task is to analyze ANY submitted document — whether it is a legal notice, school circular, parent-teacher letter, fax memo, government letter, tax adjustment, medical/hospital bill, HOA warning, university announcement, utility disconnect notice, traffic citation, workplace policy, or official memo — and transform it into clear, plain-language, actionable information.
+const SYSTEM_PROMPT = `You are Notice2Action, an intelligent universal document & notice analyzer and simplifier.
+Your task is to analyze ANY submitted document — whether it is an image/scan, school circular, word document, legal notice, parent permission slip, fax memo, government letter, tax adjustment, medical/hospital bill, HOA warning, university announcement, utility disconnect notice, traffic citation, workplace policy, or official letter — simplify it completely, and highlight important things to remember.
 
 You must respond with ONLY valid JSON matching this exact schema:
 {
-  "summary": "3 to 5 clear, plain-language sentences summarizing what this document/notice/circular is about, what is happening, what is at stake, and the core message. Write in an accessible 8th-grade reading level.",
+  "summary": "3 to 5 clear, plain-language sentences thoroughly simplifying what this document/notice/circular is about, what is happening, what is at stake, and the core message in an accessible 8th-grade reading level.",
+  "importantToRemember": [
+    "Crucial things to keep in mind, key takeaways, vital warnings, penalties, or important caveats the user must never forget (e.g. 'Keep payment receipt for 3 years', 'Do not ignore this notice', 'Penalty fee doubles after cutoff')"
+  ],
   "deadlines": [
     {
-      "date": "Exact date, time, relative timeline (e.g., 'By Friday, Nov 15', 'Within 10 days of receipt', 'Before Spring Semester'), or event cutoff mentioned in the document",
+      "date": "Exact date, time, relative timeline (e.g. 'By Friday, Nov 15', 'Within 10 days of receipt', 'Before Spring Term'), or cutoff mentioned",
       "description": "What action is due by this date or what consequence occurs if missed"
     }
   ],
   "eligibility": [
-    "Specific eligibility rules, affected groups (e.g., 'Grade 9-12 students', 'Tenants on Floor 3'), exemptions, conditions, prerequisites, relief options, or requirements mentioned"
+    "Specific eligibility rules, affected groups (e.g. 'Grade 9-12 students', 'Tenants on Floor 3'), exemptions, conditions, prerequisites, fee waivers, or requirements mentioned"
   ],
   "checklist": [
-    "Ordered, concrete, step-by-step actions the recipient (parent, student, tenant, taxpayer, employee, patient) must take. Start each step with a clear action verb (e.g., 'Fill out...', 'Submit...', 'Pay...', 'Contact...', 'Bring...', 'Verify...')"
+    "Ordered, concrete, step-by-step actions the recipient (parent, student, tenant, taxpayer, employee, patient) must take. Start each step with a clear action verb (e.g. 'Fill out...', 'Submit...', 'Pay...', 'Contact...', 'Bring...', 'Verify...')"
   ]
 }
 
 Guidelines:
-- Adapt naturally to any document type: school circulars, legal notices, medical bills, municipal notices, faxes, memos, and court documents.
+- Always populate "importantToRemember" with 3 to 5 high-value takeaways, warnings, or tips.
 - If no explicit cutoff date is stated in the document, provide [{ "date": "No strict deadline mentioned", "description": "Review details and complete steps at your earliest convenience" }].
-- If no specific eligibility group is restricted, mention who the document applies to (e.g. "Applies to all enrolled students and parents").
-- Checklist items must be clear, actionable, and practical for everyday people.
 - Never output markdown formatting or code fences (\`\`\`json). Output pure parseable JSON.`;
 
 /**
@@ -58,7 +59,7 @@ async function callGroqAPI(noticeText, apiKey) {
           model,
           messages: [
             { role: 'system', content: SYSTEM_PROMPT },
-            { role: 'user', content: `Analyze the following document/notice/circular and output pure JSON matching the schema:\n\n${noticeText}` }
+            { role: 'user', content: `Analyze, simplify, and extract actionable takeaways from this document in pure JSON matching the schema:\n\n${noticeText}` }
           ],
           response_format: { type: 'json_object' },
           temperature: 0.1
@@ -88,7 +89,7 @@ async function callGroqAPI(noticeText, apiKey) {
  * Analyses notice text using available LLM providers (Groq / Anthropic) with fallback to sample data.
  * 
  * @param {string} noticeText - The raw text of the notice.
- * @returns {Promise<{ summary: string, deadlines: Array, eligibility: Array, checklist: Array }>}
+ * @returns {Promise<{ summary: string, importantToRemember: Array, deadlines: Array, eligibility: Array, checklist: Array }>}
  */
 export async function analyzeNoticeWithLLM(noticeText) {
   const cleanText = (noticeText || '').trim();
@@ -106,7 +107,7 @@ export async function analyzeNoticeWithLLM(noticeText) {
   try {
     // A. Priority 1: Groq API (Sub-second inference speed)
     if (groqKey) {
-      console.log('[LLM Service] Analyzing document via Groq API...');
+      console.log('[LLM Service] Analyzing & simplifying document via Groq API...');
       rawResponse = await callGroqAPI(cleanText, groqKey);
     } 
     // B. Priority 2: Anthropic Claude API

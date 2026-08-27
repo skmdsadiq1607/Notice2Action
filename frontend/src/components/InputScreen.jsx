@@ -29,10 +29,13 @@ export default function InputScreen({
     const selected = e.target.files?.[0];
     if (!selected) return;
 
-    const validExtensions = ['.txt', '.pdf'];
-    const matches = validExtensions.some((ext) => selected.name.toLowerCase().endsWith(ext));
+    const validExtensions = [
+      '.txt', '.pdf', '.docx', '.doc', '.rtf', '.md',
+      '.jpg', '.jpeg', '.png', '.webp', '.bmp', '.tiff'
+    ];
+    const matches = validExtensions.some((ext) => selected.name.toLowerCase().endsWith(ext)) || selected.type.startsWith('image/');
     if (!matches) {
-      setValidationError('Please upload a .txt or text-based .pdf document.');
+      setValidationError('Please upload an image (.png, .jpg, .webp), document (.docx, .pdf), or text file.');
       return;
     }
     setFile(selected);
@@ -55,11 +58,11 @@ export default function InputScreen({
 
     const trimmed = (text || '').trim();
     if (!trimmed) {
-      setValidationError('Please paste your notice text or select a file to analyze.');
+      setValidationError('Please paste your notice text or select a file/image to analyze.');
       return;
     }
-    if (trimmed.length < 20) {
-      setValidationError('Notice text is too short. Please provide at least 20 characters.');
+    if (trimmed.length < 15) {
+      setValidationError('Document text is too short. Please provide at least 15 characters.');
       return;
     }
 
@@ -99,13 +102,13 @@ export default function InputScreen({
             onChange={handleTextChange}
           />
 
-          {/* Lighter-weight File Upload Section */}
+          {/* Lighter-weight File & Image Upload Section */}
           <div className="file-upload-section">
             <input
               type="file"
               ref={fileInputRef}
               style={{ display: 'none' }}
-              accept=".txt,.pdf"
+              accept=".txt,.pdf,.docx,.doc,.rtf,.md,.jpg,.jpeg,.png,.webp,.bmp"
               onChange={handleFileChange}
             />
 
@@ -116,7 +119,7 @@ export default function InputScreen({
                   className="btn btn-secondary btn-sm"
                   onClick={() => fileInputRef.current?.click()}
                 >
-                  <Upload size={14} /> Upload document (.txt or .pdf)
+                  <Upload size={14} /> Upload image, doc, pdf, or text (.png, .jpg, .docx, .pdf, .txt)
                 </button>
               ) : (
                 <div className="file-chosen-badge">
@@ -133,7 +136,7 @@ export default function InputScreen({
               )}
             </div>
             <p className="file-upload-caption">
-              * Text-based documents only. Scanned image PDFs without a text layer are not supported.
+              * Supports Photos/Images (OCR), Word Documents (.docx), PDFs, and Text files up to 15MB.
             </p>
           </div>
 

@@ -4,25 +4,25 @@ import Notice from '../models/Notice.js';
 import { isDbConnected } from '../config/db.js';
 
 /**
- * Validates whether the given text is valid notice content (not empty or obvious gibberish).
+ * Validates whether the given text is valid document content (not empty or obvious gibberish).
  * @param {string} text 
  * @returns {{ valid: boolean, error?: string }}
  */
 function validateNoticeInput(text) {
   if (!text || typeof text !== 'string') {
-    return { valid: false, error: 'Please provide the notice text or upload a valid document.' };
+    return { valid: false, error: 'Please provide the document text or upload a valid file/image.' };
   }
 
   const trimmed = text.trim();
 
-  if (trimmed.length < 20) {
-    return { valid: false, error: 'Notice text is too short (minimum 20 characters). Please provide a complete notice.' };
+  if (trimmed.length < 15) {
+    return { valid: false, error: 'Document text is too short (minimum 15 characters). Please provide a complete document.' };
   }
 
   // Check if string is just repeated single character or spaces
   const uniqueChars = new Set(trimmed.replace(/\s+/g, ''));
   if (uniqueChars.size <= 3 && trimmed.length > 30) {
-    return { valid: false, error: 'The provided content appears to be invalid or gibberish. Please provide a real notice.' };
+    return { valid: false, error: 'The provided content appears to be invalid or unreadable. Please provide a real notice, memo, or circular.' };
   }
 
   return { valid: true };
@@ -30,13 +30,13 @@ function validateNoticeInput(text) {
 
 /**
  * POST /api/analyze
- * Accepts JSON body { "text": "..." } OR multipart/form-data with "file" field.
+ * Accepts JSON body { "text": "..." } OR multipart/form-data with "file" field (images, docs, pdfs, txt).
  */
 export async function analyzeNotice(req, res, next) {
   try {
     let noticeText = '';
 
-    // 1. Check if a file was uploaded
+    // 1. Check if a file/image was uploaded
     if (req.file) {
       noticeText = await extractTextFromFile(
         req.file.buffer,
@@ -48,7 +48,7 @@ export async function analyzeNotice(req, res, next) {
       noticeText = req.body.text;
     } else {
       return res.status(400).json({
-        error: 'Please paste notice text or upload a document (.txt or text-based .pdf).'
+        error: 'Please paste document text or upload a file (.png, .jpg, .docx, .pdf, .txt).'
       });
     }
 
@@ -60,11 +60,10 @@ export async function analyzeNotice(req, res, next) {
       });
     }
 
-    // 4. Perform LLM analysis
+    // 4. Perform LLM analysis & simplification
     const analysisResult = await analyzeNoticeWithLLM(noticeText);
 
     // 5. Fire-and-forget MongoDB save (Optional / Stretch)
-    // Does not block response, and never fails the request if DB write errors out.
     if (isDbConnected()) {
       Notice.create({
         rawText: noticeText,
@@ -79,12 +78,13 @@ export async function analyzeNotice(req, res, next) {
       });
     }
 
-    // 6. Return response matching the exact API contract
+    // 6. Return response matching the enhanced contract
     return res.status(200).json({
       summary: analysisResult.summary,
-      deadlines: analysisResult.deadlines,
-      eligibility: analysisResult.eligibility,
-      checklist: analysisResult.checklist
+      importantToRemember: analysisResult.importantToRemember || [],
+      deadlines: analysisResult.deadlines || [],
+      eligibility: analysisResult.eligibility || [],
+      checklist: analysisResult.checklist || []
     });
   } catch (error) {
     next(error);
