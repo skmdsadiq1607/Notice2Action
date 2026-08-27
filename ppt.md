@@ -1,124 +1,96 @@
-# Notice2Action — 6-Slide Presentation Deck
+# Notice2Action — 6-Slide Clean Presentation Deck
 
-> **How to use this file:** Copy each slide's content into your PowerPoint, Google Slides, or Keynote presentation. Recommended visual notes and speaker talking points are provided below each slide.
+> **Clean & Minimal Deck:** Copy each slide directly into PowerPoint, Google Slides, or Canva.
 
 ---
 
-## 📽️ Slide 1: Introduction (Title Slide)
+## 📽️ Slide 1: Introduction
 
-### **Notice2Action**
-**Transforming Dense Notices, Circulars & Legal Documents into Immediate Action**
+# **Notice2Action**
+### *From Dense Notices to Immediate Action in 1 Second*
 
-#### **Subtitle:**
-AI-Powered Universal Notice Intelligence & Interactive Action Checklist Engine
-
-#### **Key Highlights:**
-- **Tagline:** *"From Jargon to Action in Under 1 Second"*
-- **Domain:** Legal-Tech • Gov-Tech • Ed-Tech • Consumer Empowerment
+- **AI-Powered Universal Notice & Document Simplifier**
+- **Instant Extraction:** Summaries • Key Dates • Action Checklists
+- **Domain:** Legal-Tech • Consumer Empowerment • Ed-Tech
 - **Presented by:** Team Notice2Action
 
 ---
-💡 **Speaker Notes:**  
-*"Welcome everyone. Today, we are presenting Notice2Action — an AI-powered platform built to solve one of the most universal, stressful everyday problems: decoding dense official letters, school circulars, legal notices, and government demands into plain-language summaries and step-by-step action plans."*
+💬 **Speaker Note:**  
+*"Notice2Action turns complex legal notices, school circulars, and official letters into simple, step-by-step action plans in under a second."*
 
 ---
 
 ## ⚠️ Slide 2: Problem Statement
 
-### **The Bureaucratic Barrier: Information Paralysis**
+## **The Bureaucracy Barrier**
 
-#### **1. The Legalese & Complexity Trap**
-- Official documents (IRS tax notices, court summons, school circulars, medical denials, HOA warnings) are deliberately written in dense, impenetrable jargon.
-- Reading levels often exceed college graduate comprehension, alienating everyday citizens, parents, and workers.
-
-#### **2. Devastating Consequences of Inaction**
-- Over **60% of people miss critical response deadlines** simply because they cannot find the cutoff date buried in 5 pages of fine print.
-- Missed dates lead to default court judgments, utility shutoffs, tax penalties, lost student opportunities, or forfeited appeal rights.
-
-#### **3. Lack of Actionable Clarity**
-- People don't just need a translation — they need to know: *"What does this mean for me?"*, *"When is it due?"*, and *"What exact steps do I take next?"*
+- 📜 **Dense Legalese:** Written in confusing jargon beyond average reading levels.
+- ⏳ **Hidden Deadlines:** 60%+ miss crucial cutoffs buried in fine print.
+- 💸 **Costly Inaction:** Causes default fines, lost appeals, and shutoffs.
+- ❓ **No Next Steps:** People are paralyzed because they don't know what to do.
 
 ---
-💡 **Speaker Notes:**  
-*"Every year, millions of people receive intimidating letters from courts, schools, tax authorities, or hospitals. Paralyzed by fear and confusion, they put the letter aside. By the time they understand it, the 10-day appeal window is gone. Notice2Action bridges this gap completely."*
+💬 **Speaker Note:**  
+*"Millions receive intimidating letters each year. Paralyzed by dense jargon and buried dates, they miss deadlines that lead to penalties and lost rights."*
 
 ---
 
 ## 💡 Slide 3: Our Solution
 
-### **Notice2Action: The Universal Notice Decoder**
+## **Universal Notice Decoder**
 
-#### **Universal Ingestion**
-- Accepts **any document format**: camera photos/scans (OCR), Word documents (`.docx`), PDFs, faxes, memos, and pasted text.
-
-#### **5-Tier Actionable Intelligence Breakdown:**
-1. 📖 **Plain-Language Summary:** 8th-grade readability explaining what happened and what is at stake.
-2. 📌 **Important Things to Remember:** Crucial warnings, penalty caveats, and essential rules you cannot afford to forget.
-3. ⏰ **Extracted Deadlines:** Clear list of cutoffs, timeframes, and specific consequences of missing each date.
-4. 🛡️ **Eligibility & Rights:** Who is affected, fee waiver options, relief programs, and dispute rights.
-5. ✅ **Interactive Action Checklist:** Ordered, step-by-step tasks starting with clear action verbs (*"Submit...", "Pay...", "Bring..."*) with live progress tracking.
+- 📥 **Any Format:** Scans / Photos (OCR), Word (`.docx`), PDFs & Plain Text.
+- 📖 **Plain Summary:** 8th-grade simplified explanation of what happened.
+- 📌 **Key Takeaways:** Vital warnings and rules you cannot forget.
+- ⏰ **Extracted Deadlines:** Clear list of cutoffs and consequences.
+- ✅ **Action Checklist:** Interactive to-do list with real-time progress.
 
 ---
-💡 **Speaker Notes:**  
-*"Notice2Action turns passive reading into active execution. In less than one second, our platform decomposes any notice into a simplified summary, key things to remember, hard deadlines, eligibility criteria, and a checkable to-do list."*
+💬 **Speaker Note:**  
+*"Notice2Action analyzes any document and provides a 5-tier breakdown: simplified summary, key warnings, hard deadlines, eligibility rules, and a checkable action list."*
 
 ---
 
-## ⚙️ Slide 4: Tech Stack & Architecture
+## ⚙️ Slide 4: Tech Stack
 
-### **Built for Ultra-Fast Performance, Accuracy & Resilience**
+## **Built for Speed & Accuracy**
 
-| Layer | Technologies Used | Key Advantages |
-| :--- | :--- | :--- |
-| **High-Speed AI Inference** | **Groq API** (`openai/gpt-oss-120b`, `qwen/qwen3.8-27b`) | Sub-second latency (~800ms) with deterministic JSON schema enforcement |
-| **Document Processing & OCR** | `tesseract.js` • `mammoth` • `pdf-parse` | In-memory extraction for camera photos, scanned PDFs, Word docs, and plain text |
-| **Frontend & UI** | **React 18** • **Vite** • Times New Roman Design System | Widescreen 2-column laptop dashboard, 100% fluid responsive across all devices |
-| **Backend API** | **Node.js** • **Express** • **Multer** | Secure multipart file handling, rate limiting, and CORS-enabled microservices |
-| **Database & Persistence** | **MongoDB Atlas** • **Mongoose** | Non-blocking async document storage with zero-crash offline resilience |
+- ⚡ **AI Engine:** **Groq LPU API** (Sub-second inference & JSON mode).
+- 🔍 **Document OCR:** `tesseract.js` (Scans/Photos) & `mammoth` (Word docs).
+- 💻 **Frontend:** **React 18 + Vite** (Widescreen laptop dashboard).
+- 🛡️ **Backend:** **Node.js + Express** with **MongoDB Atlas** storage.
 
 ---
-💡 **Speaker Notes:**  
-*"Our architecture is built for maximum speed and accessibility. By pairing Groq's high-throughput LPU inference with in-memory OCR and React 18, we achieve instant document breakdown with zero client-side bloat."*
+💬 **Speaker Note:**  
+*"By pairing Groq's high-speed inference with in-memory OCR and React, we deliver sub-second analysis with zero lag and high reliability."*
 
 ---
 
-## 📱 Slide 5: Live Demo & Key Highlights
+## 📱 Slide 5: Live Demo
 
-### **Product Walkthrough & Capabilities**
+## **Product Walkthrough**
 
-#### **1. Effortless Multi-Format Upload**
-- Drag-and-drop any document, snap a phone picture, or test with 1-click realistic demo samples (School circulars, IRS CP2000, 3-day eviction notices, Workplace compliance faxes).
+- 📸 **1-Click Upload:** Drag-and-drop photos, PDFs, or try instant demo samples.
+- 📊 **Widescreen Dashboard:** Side-by-side summary, takeaways & deadlines.
+- 📋 **Interactive Checklist:** Check off tasks as you complete them.
+- 🖨️ **Export Tools:** 1-click clipboard copy and print/PDF export.
 
-#### **2. Full-Screen Widescreen Dashboard**
-- **Left Column:** Plain-Language Summary payoff card + Important Things to Remember + Deadline cutoffs.
-- **Right Column:** Eligibility & Rights directory + Interactive Checklist with real-time completion counter.
-
-#### **3. Productivity & Export Suite**
-- 1-Click Clipboard Checklist Copy.
-- Print & PDF Export ready for physical filing or offline compliance.
-
-*(Insert 2-3 screenshots of the live Notice2Action interface here)*
+*(Attach 1–2 screenshots of the Notice2Action web app here)*
 
 ---
-💡 **Speaker Notes:**  
-*"Here you can see the live application in action. Notice how a complex, multi-page school circular or legal notice is instantly turned into clean, color-coded actionable blocks with a checkable to-do list."*
+💬 **Speaker Note:**  
+*"Here is the live app decoding an official notice into clear, color-coded sections and a checkable task list."*
 
 ---
 
-## 🙏 Slide 6: Thank You & Q/A
+## 🙏 Slide 6: Thank You
 
-### **Notice2Action**
-**Empowering Everyday People with Decisive Action and Legal Clarity**
+# **Notice2Action**
+### *Empowering Action Through Legal Clarity*
 
-#### **Summary Takeaways:**
-- ⚡ **Universal:** Handles images, docs, PDFs, faxes, school circulars, and legal notices.
-- ⚡ **Lightning Fast:** Sub-second AI analysis powered by Groq.
-- ⚡ **Action-Driven:** Transforms confusing fine print into checkable progress.
-
-#### **Project Links & Contact:**
-- 🐙 **GitHub Repository:** `https://github.com/skmdsadiq1607/Notice2Action.git`
+- ⚡ **Universal • Lightning Fast • Action-Oriented**
+- 🐙 **GitHub:** `github.com/skmdsadiq1607/Notice2Action`
 - 🌐 **Live Demo:** `http://localhost:3000`
-- ✉️ **Team Contact:** skmdsadiq1607
 
 ### **Questions & Answers**
-*Thank you for your time and feedback!*
+*Thank you!*
