@@ -1,96 +1,95 @@
-# Notice2Action — 6-Slide Clean Presentation Deck
+# Notice2Action — 6-Slide Presentation (Simple Language)
 
-> **Clean & Minimal Deck:** Copy each slide directly into PowerPoint, Google Slides, or Canva.
+> **Super Simple & Clean Deck:** Easy to read, no complicated jargon, perfect for slides.
 
 ---
 
 ## 📽️ Slide 1: Introduction
 
 # **Notice2Action**
-### *From Dense Notices to Immediate Action in 1 Second*
+### *Understand Any Notice in 1 Second*
 
-- **AI-Powered Universal Notice & Document Simplifier**
-- **Instant Extraction:** Summaries • Key Dates • Action Checklists
-- **Domain:** Legal-Tech • Consumer Empowerment • Ed-Tech
-- **Presented by:** Team Notice2Action
-
----
-💬 **Speaker Note:**  
-*"Notice2Action turns complex legal notices, school circulars, and official letters into simple, step-by-step action plans in under a second."*
+- **What it is:** A tool that turns confusing notices into simple action steps.
+- **What it does:** Reads hard letters and gives you an easy to-do list.
+- **For Everyone:** Students, parents, workers, and families.
+- **Created by:** Team Notice2Action
 
 ---
-
-## ⚠️ Slide 2: Problem Statement
-
-## **The Bureaucracy Barrier**
-
-- 📜 **Dense Legalese:** Written in confusing jargon beyond average reading levels.
-- ⏳ **Hidden Deadlines:** 60%+ miss crucial cutoffs buried in fine print.
-- 💸 **Costly Inaction:** Causes default fines, lost appeals, and shutoffs.
-- ❓ **No Next Steps:** People are paralyzed because they don't know what to do.
+💬 **What to say:**  
+*"Notice2Action helps anyone understand difficult letters, school circulars, and legal notices in simple words in just one second."*
 
 ---
-💬 **Speaker Note:**  
-*"Millions receive intimidating letters each year. Paralyzed by dense jargon and buried dates, they miss deadlines that lead to penalties and lost rights."*
+
+## ⚠️ Slide 2: The Problem
+
+## **Why Official Notices Are Hard**
+
+- 📖 **Hard to Read:** Full of confusing words and complicated legal terms.
+- ⏰ **Hidden Deadlines:** Important dates are buried in long paragraphs.
+- 💸 **Costly Mistakes:** Missing a date leads to fines, penalties, or lost rights.
+- ❓ **Confusion:** People don't know what step to take next.
+
+---
+💬 **What to say:**  
+*"When people receive difficult notices, they get confused and put them aside. They end up missing deadlines and paying heavy fines."*
 
 ---
 
 ## 💡 Slide 3: Our Solution
 
-## **Universal Notice Decoder**
+## **How Notice2Action Helps**
 
-- 📥 **Any Format:** Scans / Photos (OCR), Word (`.docx`), PDFs & Plain Text.
-- 📖 **Plain Summary:** 8th-grade simplified explanation of what happened.
-- 📌 **Key Takeaways:** Vital warnings and rules you cannot forget.
-- ⏰ **Extracted Deadlines:** Clear list of cutoffs and consequences.
-- ✅ **Action Checklist:** Interactive to-do list with real-time progress.
-
----
-💬 **Speaker Note:**  
-*"Notice2Action analyzes any document and provides a 5-tier breakdown: simplified summary, key warnings, hard deadlines, eligibility rules, and a checkable action list."*
+- 📥 **Upload Anything:** Works with photos, Word files, PDFs, or pasted text.
+- 📝 **Simple Summary:** Explains the letter in plain, easy-to-understand words.
+- 📌 **Important Things to Remember:** Highlights key warnings you must not miss.
+- ⏰ **Clear Deadlines:** Shows exactly what is due and by when.
+- ✅ **Action Checklist:** A simple checkbox list of what you need to do next.
 
 ---
-
-## ⚙️ Slide 4: Tech Stack
-
-## **Built for Speed & Accuracy**
-
-- ⚡ **AI Engine:** **Groq LPU API** (Sub-second inference & JSON mode).
-- 🔍 **Document OCR:** `tesseract.js` (Scans/Photos) & `mammoth` (Word docs).
-- 💻 **Frontend:** **React 18 + Vite** (Widescreen laptop dashboard).
-- 🛡️ **Backend:** **Node.js + Express** with **MongoDB Atlas** storage.
+💬 **What to say:**  
+*"Our app reads any document and instantly gives you 5 things: an easy summary, important warnings, key deadlines, rules that apply to you, and a step-by-step checklist."*
 
 ---
-💬 **Speaker Note:**  
-*"By pairing Groq's high-speed inference with in-memory OCR and React, we deliver sub-second analysis with zero lag and high reliability."*
+
+## ⚙️ Slide 4: How It Works
+
+## **Fast & Simple Technology**
+
+- ⚡ **Super Fast AI (Groq):** Analyzes notices in under 1 second.
+- 📸 **Photo Reader (OCR):** Can read photos taken from your phone.
+- 💻 **Clean Design:** Works smoothly on laptops, tablets, and phones.
+- 🔒 **Safe & Reliable:** Saves your progress so you never lose your checklist.
+
+---
+💬 **What to say:**  
+*"We use high-speed AI and photo-reading technology so you get instant results without waiting."*
 
 ---
 
 ## 📱 Slide 5: Live Demo
 
-## **Product Walkthrough**
+## **How to Use It in 3 Easy Steps**
 
-- 📸 **1-Click Upload:** Drag-and-drop photos, PDFs, or try instant demo samples.
-- 📊 **Widescreen Dashboard:** Side-by-side summary, takeaways & deadlines.
-- 📋 **Interactive Checklist:** Check off tasks as you complete them.
-- 🖨️ **Export Tools:** 1-click clipboard copy and print/PDF export.
+- **Step 1:** Paste text or upload a picture/document of your notice.
+- **Step 2:** Click **"Analyze Notice"** and see the breakdown instantly.
+- **Step 3:** Check off items as you finish them, or copy/print your checklist.
 
-*(Attach 1–2 screenshots of the Notice2Action web app here)*
+*(Place 1 or 2 screenshots of the app here)*
 
 ---
-💬 **Speaker Note:**  
-*"Here is the live app decoding an official notice into clear, color-coded sections and a checkable task list."*
+💬 **What to say:**  
+*"Here is how simple it is: just upload your notice, click analyze, and follow the easy checklist."*
 
 ---
 
 ## 🙏 Slide 6: Thank You
 
 # **Notice2Action**
-### *Empowering Action Through Legal Clarity*
+### *Making Notices Simple for Everyone*
 
-- ⚡ **Universal • Lightning Fast • Action-Oriented**
+- ⚡ **Fast • Simple • Helpful**
 - 🐙 **GitHub:** `github.com/skmdsadiq1607/Notice2Action`
 - 🌐 **Live Demo:** `http://localhost:3000`
 
-### **Questions & Answers**
+### **Any Questions?**
 *Thank you!*
