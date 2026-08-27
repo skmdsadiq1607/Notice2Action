@@ -1,27 +1,31 @@
 /* =====================================================================
    NOTICE2ACTION DESIGN SYSTEM & GLOBAL STYLES
-   Theme: Luxury Legal-Tech / Fintech (Deep Maroon, Warm Offwhite / Cream,
-   Expansive Widescreen Laptop Layout, 100% Fluid Responsive)
+   Theme: Luxury Editorial & Legal-Tech (Serif Typography, Deep Maroon,
+   Warm Offwhite / Cream, Expansive Widescreen Laptop Layout)
    ===================================================================== */
 
 :root {
-  /* --- Typography --- */
-  --font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  /* --- Serif Typography --- */
+  --font-serif: 'Newsreader', 'Lora', 'Georgia', 'Times New Roman', serif;
+  --font-sans: 'Lora', 'Georgia', serif;
   --font-mono: 'JetBrains Mono', monospace;
 
+  --font-family: var(--font-serif);
+  --font-heading: 'Newsreader', 'Lora', 'Georgia', serif;
+
   /* Type Scale */
-  --type-hero: clamp(2rem, 4vw, 3.25rem);
-  --type-headline: clamp(1.65rem, 3vw, 2.25rem);
-  --type-section-title: 1.35rem;
-  --type-card-title: 1.12rem;
-  --type-body: 0.98rem;
-  --type-caption: 0.82rem;
+  --type-hero: clamp(2.2rem, 4.5vw, 3.5rem);
+  --type-headline: clamp(1.75rem, 3.2vw, 2.4rem);
+  --type-section-title: 1.4rem;
+  --type-card-title: 1.18rem;
+  --type-body: 1.02rem;
+  --type-caption: 0.85rem;
 
   /* Line Heights */
-  --leading-tight: 1.18;
-  --leading-snug: 1.38;
-  --leading-normal: 1.6;
-  --leading-relaxed: 1.75;
+  --leading-tight: 1.15;
+  --leading-snug: 1.35;
+  --leading-normal: 1.65;
+  --leading-relaxed: 1.8;
 
   /* --- Color Palette: Deep Maroon & Warm Offwhite --- */
   /* Primary Maroon Accents */
@@ -112,7 +116,7 @@ html, body {
 }
 
 body {
-  font-family: var(--font-family);
+  font-family: var(--font-serif);
   background-color: var(--bg-page);
   color: var(--text-main);
   line-height: var(--leading-normal);
@@ -121,6 +125,12 @@ body {
   -moz-osx-font-smoothing: grayscale;
   min-height: 100vh;
   overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  letter-spacing: -0.015em;
+  font-weight: 700;
 }
 
 /* Main Layout Shell (Full Screen Widescreen) */
@@ -146,7 +156,7 @@ body {
   justify-content: center;
   gap: var(--space-2);
   padding: 0.75rem 1.5rem;
-  font-family: inherit;
+  font-family: var(--font-serif);
   font-size: var(--type-body);
   font-weight: 600;
   border-radius: var(--radius-md);
