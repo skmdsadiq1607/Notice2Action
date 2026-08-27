@@ -5,7 +5,7 @@
  */
 
 import React from 'react';
-import { AlertTriangle, Pin, Check } from 'lucide-react';
+import { AlertTriangle, Pin } from 'lucide-react';
 
 export default function ImportantToRememberCard({ importantItems = [] }) {
   const hasItems = Array.isArray(importantItems) && importantItems.length > 0;
@@ -28,16 +28,22 @@ export default function ImportantToRememberCard({ importantItems = [] }) {
         <p className="empty-data-hint">Review the notice summary and deadlines carefully.</p>
       ) : (
         <div className="important-items-list">
-          {importantItems.map((item, index) => (
-            <div key={index} className="important-item-row">
-              <div className="important-item-bullet">
-                <Pin size={14} color="var(--maroon-700)" />
+          {importantItems.map((item, index) => {
+            const itemStr = typeof item === 'object' && item !== null
+              ? (item.text || item.point || item.warning || item.takeaway || item.description || JSON.stringify(item))
+              : String(item);
+
+            return (
+              <div key={index} className="important-item-row">
+                <div className="important-item-bullet">
+                  <Pin size={14} color="var(--maroon-700)" />
+                </div>
+                <div className="important-item-text">
+                  {itemStr}
+                </div>
               </div>
-              <div className="important-item-text">
-                {item}
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       )}
     </div>

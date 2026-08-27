@@ -29,17 +29,26 @@ export default function DeadlinesList({ deadlines = [] }) {
         <p className="empty-data-hint">No strict or urgent deadlines identified in this notice.</p>
       ) : (
         <div className="deadlines-grid">
-          {deadlines.map((item, index) => (
-            <div key={index} className="deadline-row">
-              <div className="deadline-date-badge">
-                <Clock size={13} />
-                <span>{item.date}</span>
+          {deadlines.map((item, index) => {
+            const dateStr = typeof item === 'object' && item !== null
+              ? (item.date || item.deadline || item.when || 'Key Cutoff')
+              : 'Key Date';
+            const descStr = typeof item === 'object' && item !== null
+              ? (item.description || item.action || item.details || '')
+              : String(item);
+
+            return (
+              <div key={index} className="deadline-row">
+                <div className="deadline-date-badge">
+                  <Clock size={13} />
+                  <span>{dateStr}</span>
+                </div>
+                <div className="deadline-description-text">
+                  {descStr}
+                </div>
               </div>
-              <div className="deadline-description-text">
-                {item.description}
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       )}
     </div>
