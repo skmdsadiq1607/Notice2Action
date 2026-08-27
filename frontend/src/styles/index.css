@@ -1,7 +1,7 @@
 /* =====================================================================
    NOTICE2ACTION DESIGN SYSTEM & GLOBAL STYLES
-   Aesthetic: Trustworthy Fintech / Legal-Tech (Clean Navy, Slate Neutrals,
-   Crisp High-Contrast Typography, Generous Whitespace)
+   Theme: Luxury Legal-Tech / Fintech (Deep Maroon, Warm Offwhite / Cream,
+   Expansive Widescreen Laptop Layout, 100% Fluid Responsive)
    ===================================================================== */
 
 :root {
@@ -10,58 +10,69 @@
   --font-mono: 'JetBrains Mono', monospace;
 
   /* Type Scale */
-  --type-headline: clamp(1.85rem, 3.5vw, 2.5rem);
-  --type-section-title: 1.25rem;
-  --type-card-title: 1.05rem;
-  --type-body: 0.95rem;
-  --type-caption: 0.8rem;
+  --type-hero: clamp(2rem, 4vw, 3.25rem);
+  --type-headline: clamp(1.65rem, 3vw, 2.25rem);
+  --type-section-title: 1.35rem;
+  --type-card-title: 1.12rem;
+  --type-body: 0.98rem;
+  --type-caption: 0.82rem;
 
   /* Line Heights */
-  --leading-tight: 1.2;
-  --leading-snug: 1.4;
+  --leading-tight: 1.18;
+  --leading-snug: 1.38;
   --leading-normal: 1.6;
   --leading-relaxed: 1.75;
 
-  /* --- Color System: Trustworthy Fintech / Legal-Tech --- */
-  /* Primary Brand Accent (Navy & Deep Indigo) */
-  --accent-primary: #1e3a8a;          /* Deep trustworthy navy */
-  --accent-hover: #172554;            /* Darker navy on hover */
-  --accent-light: #eff6ff;            /* Subtle ice-blue tint for active states */
-  --accent-border: #bfdbfe;           /* Border for accent highlights */
-  --accent-focus: rgba(30, 58, 138, 0.18);
+  /* --- Color Palette: Deep Maroon & Warm Offwhite --- */
+  /* Primary Maroon Accents */
+  --maroon-900: #380710;              /* Deepest velvet wine */
+  --maroon-800: #540c1a;              /* Rich dark maroon */
+  --maroon-700: #731126;              /* Primary signature maroon */
+  --maroon-600: #8e1832;              /* Interactive hover maroon */
+  --maroon-500: #ad2140;              /* Bright maroon highlight */
+  --maroon-100: #fae8eb;              /* Soft rose/maroon wash */
+  --maroon-50:  #fdf3f4;              /* Subtle maroon tint */
 
-  /* Neutrals & Surfaces */
-  --bg-page: #f8fafc;                 /* Calm, light slate background */
-  --bg-card: #ffffff;                 /* Pure crisp white card surface */
-  --bg-muted: #f1f5f9;                /* Soft secondary background */
-  --bg-subtle: #f8fafc;               /* Inset text boxes / callouts */
+  /* Aliased Theme Tokens */
+  --accent-primary: var(--maroon-700);
+  --accent-hover: var(--maroon-800);
+  --accent-light: var(--maroon-50);
+  --accent-border: #f2cbd1;
+  --accent-focus: rgba(115, 17, 38, 0.18);
+
+  /* Warm Offwhite / Alabaster Surfaces */
+  --bg-page: #fbf9f6;                 /* Warm offwhite page background */
+  --bg-card: #ffffff;                 /* Pure crisp card surface */
+  --bg-muted: #f3efe9;                /* Secondary warm offwhite surface */
+  --bg-subtle: #faf7f2;               /* Inset text boxes / callouts */
+  --bg-header: #ffffff;
 
   /* Text Hierarchy */
-  --text-main: #0f172a;               /* High-contrast near-black slate */
-  --text-muted: #475569;              /* Secondary informative slate */
-  --text-caption: #64748b;            /* Metadata, small captions */
+  --text-main: #1e1919;               /* High-contrast warm near-black */
+  --text-muted: #574e4f;              /* Readable secondary slate/charcoal */
+  --text-caption: #7a7071;            /* Metadata, small captions */
   --text-inverse: #ffffff;            /* White text on dark accents */
 
   /* Borders & Dividers */
-  --border-subtle: #e2e8f0;           /* Clean separation line */
-  --border-card: #e2e8f0;             /* Card boundaries */
-  --border-hover: #cbd5e1;            /* Interactive border state */
+  --border-subtle: #eae4db;           /* Clean separation line */
+  --border-card: #e4ddd3;             /* Card boundaries */
+  --border-hover: #cfc6b8;            /* Interactive border state */
 
   /* Semantic Highlights */
-  --danger-accent: #dc2626;           /* Deadlines & urgency */
-  --danger-bg: #fef2f2;
-  --danger-border: #fecaca;
-  --danger-text: #991b1b;
+  --danger-accent: #9e1222;           /* Deadlines & urgency */
+  --danger-bg: #fdf2f2;
+  --danger-border: #fecdd3;
+  --danger-text: #88131d;
 
   --success-accent: #15803d;          /* Checklist completion & success */
   --success-bg: #f0fdf4;
   --success-border: #bbf7d0;
   --success-text: #166534;
 
-  --warning-accent: #b45309;          /* Eligibility & conditional rights */
-  --warning-bg: #fffbeb;
-  --warning-border: #fde68a;
-  --warning-text: #92400e;
+  --warning-accent: #854d0e;          /* Eligibility & conditional rights */
+  --warning-bg: #fefce8;
+  --warning-border: #fef08a;
+  --warning-text: #713f12;
 
   /* --- Spacing Scale --- */
   --space-1: 0.25rem;  /* 4px */
@@ -74,17 +85,18 @@
   --space-10: 2.5rem;  /* 40px */
   --space-12: 3rem;    /* 48px */
 
-  /* --- Layout & Geometry (Consistency by construction) --- */
-  --radius-md: 10px;                  /* Standard unified corner radius */
-  --radius-sm: 6px;                   /* Badges and compact buttons */
-  --radius-lg: 14px;                  /* Main container cards */
+  /* --- Layout & Geometry: Full Screen Laptop Optimized --- */
+  --radius-md: 12px;                  /* Standard unified corner radius */
+  --radius-sm: 7px;                   /* Badges and compact buttons */
+  --radius-lg: 16px;                  /* Main container cards */
   --radius-pill: 9999px;              /* Chips and status pills */
 
-  --shadow-card: 0 1px 3px 0 rgba(15, 23, 42, 0.06), 0 1px 2px -1px rgba(15, 23, 42, 0.04);
-  --shadow-elevated: 0 10px 15px -3px rgba(15, 23, 42, 0.08), 0 4px 6px -4px rgba(15, 23, 42, 0.04);
-  --shadow-btn: 0 2px 4px 0 rgba(30, 58, 138, 0.2);
+  --shadow-card: 0 1px 3px 0 rgba(40, 10, 18, 0.05), 0 1px 2px -1px rgba(40, 10, 18, 0.03);
+  --shadow-elevated: 0 12px 24px -4px rgba(40, 10, 18, 0.08), 0 4px 8px -2px rgba(40, 10, 18, 0.04);
+  --shadow-btn: 0 2px 6px 0 rgba(115, 17, 38, 0.25);
 
-  --max-content-width: 860px;
+  /* Full Screen Max Width */
+  --max-content-width: 1420px;
 }
 
 /* Base resets */
@@ -92,6 +104,11 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100%;
 }
 
 body {
@@ -103,11 +120,13 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   min-height: 100vh;
+  overflow-x: hidden;
 }
 
-/* Main Layout Shell */
+/* Main Layout Shell (Full Screen Widescreen) */
 .app-container {
   min-height: 100vh;
+  width: 100%;
   display: flex;
   flex-direction: column;
 }
@@ -117,7 +136,7 @@ body {
   max-width: var(--max-content-width);
   width: 100%;
   margin: 0 auto;
-  padding: var(--space-8) var(--space-4) var(--space-12);
+  padding: var(--space-8) clamp(1rem, 3.5vw, 2.5rem) var(--space-12);
 }
 
 /* Unified Buttons */
@@ -126,14 +145,14 @@ body {
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  padding: 0.7rem 1.4rem;
+  padding: 0.75rem 1.5rem;
   font-family: inherit;
   font-size: var(--type-body);
   font-weight: 600;
   border-radius: var(--radius-md);
   border: 1px solid transparent;
   cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+  transition: all 0.15s ease-in-out;
   text-decoration: none;
 }
 
@@ -145,7 +164,7 @@ body {
 
 .btn-primary:hover:not(:disabled) {
   background-color: var(--accent-hover);
-  box-shadow: 0 4px 10px rgba(30, 58, 138, 0.3);
+  box-shadow: 0 4px 12px rgba(115, 17, 38, 0.35);
   transform: translateY(-1px);
 }
 
@@ -164,20 +183,21 @@ body {
 .btn-secondary:hover {
   background-color: var(--bg-muted);
   border-color: var(--border-hover);
+  color: var(--maroon-700);
 }
 
 .btn-sm {
-  padding: 0.4rem 0.85rem;
+  padding: 0.45rem 0.95rem;
   font-size: var(--type-caption);
   border-radius: var(--radius-sm);
 }
 
 .btn-lg {
-  padding: 0.9rem 2rem;
+  padding: 0.95rem 2.25rem;
   font-size: 1.05rem;
 }
 
-/* Subtle transitions for state switching */
+/* State transitions */
 .view-transition {
   animation: fadeIn 0.25s ease-out;
 }
@@ -185,7 +205,7 @@ body {
 @keyframes fadeIn {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;

@@ -1,7 +1,8 @@
 /**
  * ResultsScreen Component
  * Orchestrates the structured breakdown of the analyzed notice.
- * Renders in exact order: SummaryCard -> DeadlinesList -> EligibilityList -> ChecklistPanel.
+ * Implements a widescreen laptop 2-column dashboard layout and fluid mobile stacking.
+ * Renders in exact required order: SummaryCard -> DeadlinesList -> EligibilityList -> ChecklistPanel.
  * Props: result ({ summary, deadlines, eligibility, checklist }), noticeName (string), onBack (function).
  */
 
@@ -20,27 +21,36 @@ export default function ResultsScreen({ result, noticeName, onBack }) {
       {/* Top navigation bar */}
       <div className="results-nav-bar">
         <button className="results-back-link" onClick={onBack}>
-          <ArrowLeft size={16} />
-          Analyze another notice
+          <ArrowLeft size={18} />
+          <span>Analyze another notice</span>
         </button>
         {noticeName && (
           <span className="results-notice-tag">
-            Document: {noticeName}
+            Document: <strong>{noticeName}</strong>
           </span>
         )}
       </div>
 
-      {/* 1. Summary Card (Highest visual weight) */}
-      <SummaryCard summary={summary} />
+      {/* Widescreen 2-Column Laptop Dashboard */}
+      <div className="results-widescreen-grid">
+        {/* Left Column: Summary (Primary Payoff) & Deadlines */}
+        <div className="results-column-left">
+          {/* 1. Summary Card (Highest visual weight) */}
+          <SummaryCard summary={summary} />
 
-      {/* 2. Extracted Deadlines */}
-      <DeadlinesList deadlines={deadlines} />
+          {/* 2. Extracted Deadlines */}
+          <DeadlinesList deadlines={deadlines} />
+        </div>
 
-      {/* 3. Eligibility & Rights */}
-      <EligibilityList eligibility={eligibility} />
+        {/* Right Column: Eligibility & Action Checklist */}
+        <div className="results-column-right">
+          {/* 3. Eligibility & Rights */}
+          <EligibilityList eligibility={eligibility} />
 
-      {/* 4. Action Checklist */}
-      <ChecklistPanel checklist={checklist} />
+          {/* 4. Interactive Action Checklist */}
+          <ChecklistPanel checklist={checklist} />
+        </div>
+      </div>
     </div>
   );
 }
